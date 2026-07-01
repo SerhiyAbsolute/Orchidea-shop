@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Květinářství Orchidea — Praha 18</title>
+<meta name="description" content="Květinářství Orchidea v Praze 18. Kytice, svatební a smuteční vazba, dárky. Otevřeno denně, rychlé objednání telefonem.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#faf5ee;
+    --cream-deep:#f2e9dc;
+    --blush:#e3b9b0;
+    --sage:#8a9a80;
+    --sage-deep:#5f7256;
+    --plum:#6a3d46;
+    --ink:#3a332e;
+    --ink-soft:#6b6259;
+    --gold:#c9a45c;
+    --radius-lg:28px;
+    --radius-sm:14px;
+    --shadow-soft:0 12px 40px -18px rgba(58,51,46,0.28);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+
+  .wrap{
+    max-width:520px;
+    margin:0 auto;
+    padding:0 22px;
+  }
+
+  @media (min-width:640px){
+    .wrap{max-width:680px;}
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,245,238,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(106,61,70,0.08);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px;
+    max-width:520px; margin:0 auto;
+  }
+  @media (min-width:640px){ .header-inner{max-width:680px;} }
+
+  .logo{
+    display:flex; align-items:center; gap:9px;
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;
+    font-weight:600;
+    color:var(--plum);
+  }
+  .logo svg{width:26px; height:26px; flex-shrink:0;}
+
+  .rating-pill{
+    display:flex; align-items:center; gap:5px;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    background:var(--cream-deep);
+    padding:5px 11px;
+    border-radius:999px;
+  }
+  .rating-pill strong{color:var(--ink); font-weight:600;}
+  .star{color:var(--gold);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:38px 0 46px;
+    background:
+      radial-gradient(120% 90% at 15% -10%, rgba(227,185,176,0.55), transparent 60%),
+      radial-gradient(100% 80% at 100% 0%, rgba(138,154,128,0.28), transparent 55%),
+      var(--cream);
+    overflow:hidden;
+  }
+
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.74rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    font-weight:600;
+    margin-bottom:16px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--sage-deep);
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.08;
+    margin-bottom:16px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--plum);
+  }
+
+  .hero p.lead{
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    max-width:38ch;
+    margin-bottom:28px;
+  }
+
+  .hero-actions{
+    display:flex; flex-wrap:wrap; gap:12px;
+    margin-bottom:34px;
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    padding:16px 26px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn-call{
+    background:var(--plum);
+    color:#fff8f4;
+    box-shadow:0 14px 28px -12px rgba(106,61,70,0.55);
+  }
+  .btn-call:hover{transform:translateY(-2px); box-shadow:0 18px 32px -12px rgba(106,61,70,0.6);}
+  .btn-call svg{width:19px; height:19px;}
+
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1.5px solid rgba(58,51,46,0.22);
+  }
+  .btn-ghost:hover{border-color:var(--ink); background:rgba(58,51,46,0.04);}
+
+  /* signature botanical divider */
+  .stem-divider{
+    width:100%;
+    height:34px;
+    margin:6px 0 8px;
+    opacity:0.75;
+  }
+
+  .hero-bloom{
+    width:100%;
+    max-width:400px;
+    margin:0 auto;
+  }
+
+  /* ---------- Info strip ---------- */
+  .info-strip{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:8px;
+  }
+  .info-card{
+    background:#fff;
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+    box-shadow:var(--shadow-soft);
+  }
+  .info-card .label{
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+    display:block;
+  }
+  .info-card .value{
+    font-family:'Fraunces', serif;
+    font-size:1.02rem;
+    color:var(--plum);
+  }
+  .open-dot{
+    display:inline-block; width:8px; height:8px; border-radius:50%;
+    background:var(--sage-deep); margin-right:6px;
+  }
+
+  /* ---------- Section base ---------- */
+  section{padding:56px 0;}
+  .section-head{margin-bottom:30px;}
+  .section-eyebrow{
+    font-size:0.74rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    font-weight:600;
+    margin-bottom:10px;
+    display:block;
+  }
+  .section-head h2{font-size:1.75rem;}
+  .section-head p{color:var(--ink-soft); margin-top:10px; max-width:42ch;}
+
+  /* ---------- Services ---------- */
+  .services{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  @media (min-width:520px){
+    .services{grid-template-columns:1fr 1fr;}
+  }
+  .service-card{
+    background:#fff;
+    border-radius:var(--radius-lg);
+    padding:24px 22px;
+    box-shadow:var(--shadow-soft);
+    transition:transform .25s ease;
+  }
+  .service-card:hover{transform:translateY(-4px);}
+  .service-card .icon-badge{
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--cream-deep);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:16px;
+  }
+  .service-card .icon-badge svg{width:22px; height:22px; color:var(--plum);}
+  .service-card h3{font-size:1.12rem; margin-bottom:8px;}
+  .service-card p{font-size:0.92rem; color:var(--ink-soft);}
+
+  /* ---------- Reviews ---------- */
+  .review-block{
+    background:var(--cream-deep);
+    border-radius:var(--radius-lg);
+    padding:28px 24px;
+  }
+  .review-summary{
+    display:flex; align-items:center; gap:16px;
+    margin-bottom:22px;
+    padding-bottom:22px;
+    border-bottom:1px solid rgba(106,61,70,0.12);
+  }
+  .review-score{
+    font-family:'Fraunces', serif;
+    font-size:2.6rem;
+    color:var(--plum);
+    line-height:1;
+  }
+  .review-stars{color:var(--gold); font-size:1rem; letter-spacing:2px; margin-bottom:4px;}
+  .review-count{font-size:0.85rem; color:var(--ink-soft);}
+
+  .review-card{
+    background:#fff;
+    border-radius:var(--radius-sm);
+    padding:18px 20px;
+  }
+  .review-card .reviewer{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:10px;
+  }
+  .avatar{
+    width:38px; height:38px; border-radius:50%;
+    background:linear-gradient(135deg, var(--blush), var(--sage));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-family:'Fraunces', serif; font-weight:600;
+    flex-shrink:0;
+  }
+  .reviewer-name{font-weight:600; font-size:0.92rem;}
+  .reviewer-meta{font-size:0.76rem; color:var(--ink-soft);}
+  .review-card .stars-mini{color:var(--gold); font-size:0.85rem; margin-bottom:8px;}
+  .review-card p{font-size:0.92rem; color:var(--ink);}
+  .owner-reply{
+    margin-top:14px;
+    padding:12px 14px;
+    background:var(--cream);
+    border-radius:10px;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    border-left:2px solid var(--plum);
+  }
+  .owner-reply strong{color:var(--plum);}
+
+  /* ---------- Map / Contact section ---------- */
+  .contact-card{
+    background:#fff;
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-soft);
+    overflow:hidden;
+  }
+  .map-frame{
+    width:100%;
+    height:260px;
+    border:0;
+    display:block;
+    filter:saturate(0.9);
+  }
+  .contact-details{padding:24px 22px;}
+  .contact-row{
+    display:flex; gap:14px;
+    padding:12px 0;
+    border-bottom:1px solid rgba(58,51,46,0.08);
+  }
+  .contact-row:last-of-type{border-bottom:none;}
+  .contact-row .icon-badge{
+    width:38px; height:38px; flex-shrink:0;
+    border-radius:50%;
+    background:var(--cream-deep);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .contact-row .icon-badge svg{width:18px; height:18px; color:var(--plum);}
+  .contact-row .ct-label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:2px;}
+  .contact-row .ct-value{font-weight:500;}
+  .contact-row .ct-value a{color:var(--plum); text-decoration:underline; text-decoration-color:rgba(106,61,70,0.3);}
+
+  .hours-table{width:100%; font-size:0.92rem; margin-top:4px;}
+  .hours-table tr{border-bottom:1px solid rgba(58,51,46,0.06);}
+  .hours-table td{padding:7px 0;}
+  .hours-table td:last-child{text-align:right; color:var(--ink-soft);}
+  .hours-table tr.today td{color:var(--plum); font-weight:600;}
+
+  .btn-block{width:100%; margin-top:20px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:36px 0 120px;
+    text-align:center;
+  }
+  footer .foot-logo{
+    font-family:'Fraunces', serif;
+    font-size:1.1rem;
+    color:var(--plum);
+    margin-bottom:8px;
+  }
+  footer p{font-size:0.82rem; color:var(--ink-soft);}
+
+  /* ---------- Floating call button (mobile) ---------- */
+  .floating-call{
+    position:fixed;
+    left:16px; right:16px; bottom:16px;
+    z-index:100;
+    display:flex;
+  }
+  .floating-call .btn-call{
+    width:100%;
+    padding:17px 20px;
+    font-size:1.05rem;
+    box-shadow:0 16px 34px -10px rgba(106,61,70,0.55);
+  }
+
+  @media (min-width:760px){
+    .floating-call{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C12 2 8.5 5 8.5 8.2C8.5 10.3 10 12 12 12C14 12 15.5 10.3 15.5 8.2C15.5 5 12 2 12 2Z" fill="var(--blush)"/>
+        <path d="M12 12C12 12 15.5 13.2 16.8 16.1C17.7 18 17 19.9 15.2 20.7C13.4 21.5 11.5 20.7 10.6 18.8C9.7 16.9 12 12 12 12Z" fill="var(--sage)"/>
+        <path d="M12 12C12 12 8.5 13.2 7.2 16.1C6.3 18 7 19.9 8.8 20.7C10.6 21.5 12.5 20.7 13.4 18.8C14.3 16.9 12 12 12 12Z" fill="var(--sage-deep)"/>
+        <circle cx="12" cy="9" r="1.6" fill="var(--gold)"/>
+      </svg>
+      Orchidea
+    </div>
+    <div class="rating-pill"><span class="star">★</span> <strong>4,3</strong> (60)</div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" style="padding-top:38px;">
+    <div class="wrap">
+      <span class="hero-eyebrow">Květinářství v Praze 18</span>
+      <h1>Kytice, které <em>vyprávějí</em> svůj vlastní příběh</h1>
+      <p class="lead">Čerstvé květiny, ruční vazba a osobní přístup — od jednoduché kytice po svatební výzdobu. Rádi vám poradíme telefonicky nebo přímo v prodejně na Beranových.</p>
+
+      <div class="hero-actions">
+        <a href="tel:+420739039265" class="btn btn-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Zavolat: 739 039 265
+        </a>
+        <a href="#mapa" class="btn btn-ghost">Kudy k nám</a>
+      </div>
+
+      <svg class="stem-divider" viewBox="0 0 400 34" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 17 C 60 5, 120 30, 180 17 S 300 5, 400 17" stroke="var(--sage)" stroke-width="1.4" fill="none"/>
+        <circle cx="70" cy="12" r="3" fill="var(--blush)"/>
+        <circle cx="200" cy="20" r="3" fill="var(--gold)"/>
+        <circle cx="320" cy="12" r="3" fill="var(--blush)"/>
+      </svg>
+
+      <div class="info-strip">
+        <div class="info-card">
+          <span class="label">Otevřeno</span>
+          <span class="value"><span class="open-dot"></span>do 19:00</span>
+        </div>
+        <div class="info-card">
+          <span class="label">Doručení</span>
+          <span class="value">Po Praze 18</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="sluzby">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Naše služby</span>
+        <h2>Pro každou příležitost</h2>
+        <p>Od drobné pozornosti po velkou slavnostní výzdobu — vše vážeme ručně a čerstvé každý den.</p>
+      </div>
+
+      <div class="services">
+        <div class="service-card">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 2c-3 2-5 5-5 8s2 5 5 5 5-2 5-5-2-6-5-8z"/></svg>
+          </div>
+          <h3>Kytice na přání</h3>
+          <p>Sestavíme kytici podle barvy, rozpočtu i příležitosti — narozeniny, výročí, jen tak pro radost.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.5L18 9l-4.2 1.5L12 15l-1.8-4.5L6 9l4.2-1.5L12 3z"/><path d="M5 19l1-2.5L8.5 15 6 14l-1-2.5L4 14l-2.5 1L4 16.5 5 19z"/></svg>
+          </div>
+          <h3>Svatební vazba</h3>
+          <p>Svatební kytice, dekorace na stůl i celkovou výzdobu obřadu naplánujeme s vámi od začátku.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 8l2-5h14l2 5"/><path d="M12 8v13"/></svg>
+          </div>
+          <h3>Smuteční vazba</h3>
+          <p>S citem připravíme věnce a smuteční kytice, doručíme přímo na místo obřadu.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 4v16"/></svg>
+          </div>
+          <h3>Dárky a doplňky</h3>
+          <p>Svíčky, vázy a drobné dárky, které kytici krásně doplní — vybereme spolu s vámi na místě.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="recenze" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Co říkají zákazníci</span>
+        <h2>Recenze z Google</h2>
+      </div>
+
+      <div class="review-block">
+        <div class="review-summary">
+          <div class="review-score">4,3</div>
+          <div>
+            <div class="review-stars">★★★★☆</div>
+            <div class="review-count">Hodnocení Google · 60 recenzí</div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="reviewer">
+            <div class="avatar">C</div>
+            <div>
+              <div class="reviewer-name">Chris Spicer</div>
+              <div class="reviewer-meta">Místní expert · před měsícem</div>
+            </div>
+          </div>
+          <div class="stars-mini">★★★★★</div>
+          <p>Krásné místo a skvělý přístup personálu, mohu jen doporučit.</p>
+          <div class="owner-reply"><strong>Odpověď majitele:</strong> Děkujeme ♡</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / MAP -->
+  <section id="mapa" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Navštivte nás</span>
+        <h2>Kde nás najdete</h2>
+      </div>
+
+      <div class="contact-card">
+        <iframe
+          class="map-frame"
+          src="https://www.google.com/maps?q=Kv%C4%9Btin%C3%A1%C5%99stv%C3%AD%20Orchidea%2C%20Beranov%C3%BDch%20125%2C%20199%2000%20Praha%2018&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa - Květinářství Orchidea, Beranových 125, Praha 18">
+        </iframe>
+
+        <div class="contact-details">
+          <div class="contact-row">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="ct-label">Adresa</div>
+              <div class="ct-value">Beranových 125, 199 00 Praha 18</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="ct-label">Telefon</div>
+              <div class="ct-value"><a href="tel:+420739039265">739 039 265</a></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></svg>
+            </div>
+            <div>
+              <div class="ct-label">Web</div>
+              <div class="ct-value"><a href="https://orchideakvetinarstvi.cz" target="_blank" rel="noopener">orchideakvetinarstvi.cz</a></div>
+            </div>
+          </div>
+
+          <table class="hours-table" style="margin-top:14px;">
+            <tr><td>Pondělí – Pátek</td><td>9:00 – 19:00</td></tr>
+            <tr class="today"><td>Dnes</td><td>Otevřeno do 19:00</td></tr>
+            <tr><td>Sobota</td><td>9:00 – 13:00</td></tr>
+            <tr><td>Neděle</td><td>Zavřeno</td></tr>
+          </table>
+
+          <a href="tel:+420739039265" class="btn btn-call btn-block">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Zavolat a objednat kytici
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">Květinářství Orchidea</div>
+    <p>Beranových 125, 199 00 Praha 18 · 739 039 265</p>
+  </div>
+</footer>
+
+<div class="floating-call">
+  <a href="tel:+420739039265" class="btn btn-call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Zavolat: 739 039 265
+  </a>
+</div>
+
+</body>
+</html>
